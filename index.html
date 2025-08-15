@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Speech → Image (Live)</title>
+  <!-- import map (placeholder for future libs if needed) -->
+  <script type="importmap">
+  {
+    "imports": {
+      /* ...existing imports... */
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Speech → Image</h1>
+      <div class="controls">
+        <button id="toggleBtn" class="btn">Start listening</button>
+        <label class="sensitivity">
+          Max results:
+          <select id="sizeSelect">
+            <option value="1024">Large</option>
+            <option value="768" selected>Medium</option>
+            <option value="512">Small</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="stage" id="stage">
+      <div id="overlay" class="overlay hidden">
+        <div id="transcript" class="transcript">Say something — anything.</div>
+        <div id="hint" class="hint">All microphone input will generate an AI image and display full screen.</div>
+      </div>
+
+      <img id="aiImage" class="ai-image hidden" alt="AI generated from speech" crossorigin="anonymous" />
+      <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Microphone input is converted to prompts and sent to the image generator. Make sure to allow mic access.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+

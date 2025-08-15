@@ -1,0 +1,110 @@
+:root{
+  --bg:#ffffff;
+  --fg:#111214;
+  --muted:#6b7280;
+  --accent:#0b5cff;
+  font-family: "Cal Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#stage{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.app{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem 1.25rem;
+  border-bottom:1px solid #f1f3f5;
+}
+
+.topbar h1{font-size:1rem;margin:0;font-weight:600}
+.controls{display:flex;align-items:center;gap:.75rem}
+
+.btn{
+  background:var(--accent);
+  color:#fff;
+  border:0;
+  padding:.5rem .9rem;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform .12s ease,opacity .12s ease;
+}
+.btn:active{transform:translateY(1px)}
+.sensitivity{color:var(--muted);font-size:.9rem}
+
+.stage{
+  position:relative;
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#fff;
+}
+
+/* overlay with transcript and hint */
+.overlay{
+  position:absolute;
+  z-index:30;
+  top:1.25rem;
+  left:1.25rem;
+  padding:.8rem 1rem;
+  border-radius:10px;
+  background:rgba(255,255,255,0.85);
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+  backdrop-filter: blur(6px);
+  max-width:40ch;
+}
+.transcript{font-weight:600;color:var(--fg);margin-bottom:.4rem}
+.hint{font-size:.85rem;color:var(--muted)}
+
+/* image styles */
+.ai-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:opacity .35s ease, transform .35s ease;
+  transform-origin:center;
+  opacity:1;
+}
+
+/* hidden helper */
+.hidden{display:none}
+
+/* spinner */
+.spinner{
+  position:absolute;
+  width:64px;
+  height:64px;
+  border-radius:12px;
+  z-index:40;
+  border:6px solid rgba(0,0,0,0.06);
+  border-top-color:var(--accent);
+  animation:spin 1s linear infinite;
+  backdrop-filter: blur(2px);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.footer{
+  padding:.8rem 1.25rem;
+  font-size:.87rem;
+  color:var(--muted);
+  border-top:1px solid #f1f3f5;
+}
+
