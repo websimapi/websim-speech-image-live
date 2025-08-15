@@ -69,6 +69,8 @@ function onResult(e) {
   }
   const display = final || interim || '...listening...';
   transcriptEl.textContent = display;
+  // save latest recognized text (interim or final) so we can show it after stopping
+  lastPrompt = (final || interim).trim();
   // when a final result appears, generate an image
   if (final && final.trim().length > 0) {
     const prompt = final.trim();
@@ -117,7 +119,12 @@ function stopListening() {
   }
   recognizing = false;
   toggleBtn.textContent = 'Start listening';
-  transcriptEl.textContent = 'Stopped.';
+  // if we have any last recognized text, show it; otherwise show a compact stopped hint
+  if (lastPrompt && lastPrompt.length > 0) {
+    transcriptEl.textContent = lastPrompt;
+  } else {
+    transcriptEl.textContent = 'Stopped.';
+  }
   overlay.classList.remove('hidden');
 }
 
@@ -148,4 +155,3 @@ document.addEventListener('DOMContentLoaded', () => {
   spinner.classList.add('hidden');
 });
 /* ...existing code... */
-
