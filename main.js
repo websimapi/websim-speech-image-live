@@ -64,11 +64,13 @@ function onResult(e) {
   let final = '';
   for (let i = e.resultIndex; i < e.results.length; ++i) {
     const res = e.results[i];
-    if (res.isFinal) final += res[0].transcript;
-    else interim += res[0].transcript;
+    const text = (res[0] && res[0].transcript) ? res[0].transcript : '';
+    if (res.isFinal) final += (final ? ' ' : '') + text;
+    else interim += (interim ? ' ' : '') + text;
   }
   const display = final || interim || '...listening...';
   transcriptEl.textContent = display;
+  overlay.classList.remove('hidden'); // ensure transcript overlay is visible while receiving results
   // save latest recognized text (interim or final) so we can show it after stopping
   lastPrompt = (final || interim).trim();
   // when a final result appears, generate an image
@@ -93,6 +95,12 @@ function startListening() {
     return;
   }
   recognition.onresult = onResult;
+  recognition.onstart = () => {
+    recognizing = true;
+    toggleBtn.textContent = 'Stop listening';
+    overlay.classList.remove('hidden');
+    transcriptEl.textContent = 'Listening…';
+  };
   recognition.onend = () => {
     recognizing = false;
     toggleBtn.textContent = 'Start listening';
@@ -105,11 +113,6 @@ function startListening() {
     toggleBtn.textContent = 'Start listening';
   };
   recognition.start();
-  recognizing = true;
-  toggleBtn.textContent = 'Stop listening';
-  transcriptEl.textContent = 'Listening…';
-  overlay.classList.remove('hidden');
-  aiImage.classList.add('hidden');
 }
 
 function stopListening() {
